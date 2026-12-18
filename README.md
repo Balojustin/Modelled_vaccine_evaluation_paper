@@ -7,7 +7,7 @@ Code, input data descriptions and instructions to reproduce the analyses in:
 
 - Repository: [GITHUB_URL]
 - Archived release (Zenodo): [ZENODO_DOI]
-- Corresponding author: [NAME, EMAIL]
+- Corresponding author: [Okeke IN, iruka.n.okeke@gmail.com]
 
 ---
 
