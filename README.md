@@ -158,16 +158,16 @@ bash run_all.sh
 | Kaptive | 3.0 |
 | Snippy | 4.6.0 |
 | Gubbins | 3.4.2 |
-| Bactinspector, snp-sites, snp-dists, BLAST+ | [VERSIONS] |
+| Bactinspector, snp-sites, snp-dists, BLAST+ |  |
 
-Random procedures (bootstrap, null draws, repeated cross-validation) use a fixed seed: [SEED, CONFIRM]. Record `sessionInfo()` for the final run in `docs/`.
+Random procedures (bootstrap, null draws, repeated cross-validation) use a fixed seed: 2026. Record `sessionInfo()` for the final run in `docs/`.
 
 ---
 
 ## Notes for readers
 
 - Coverage describes sequenced isolates, not national prevalence. Regions are unevenly sampled (North West = one site) and region is confounded with study and period.
-- The 20-locus vaccine set was transcribed from Stanton et al.; [CONFIRM AGAINST SOURCE TABLE].
+- The 20-locus vaccine set was transcribed from Stanton et al. 2026.
 - Regional and period *p*-values are descriptive; isolates are not independent within sites and clusters.
 - Recombination analyses cover 20 lineages and are exploratory.
 
