@@ -15,7 +15,7 @@ Code, input data descriptions and instructions to reproduce the analyses in:
 
 We analysed 183 neonatal *K. pneumoniae* blood/CSF genomes from 15 Nigerian sites (12 states, 2016–2026) and asked:
 
-1. How much of this collection does the 20-locus "top-8-per-region" capsule formulation (Stanton et al.) cover?
+1. How much of this collection does the 20-locus "top-8-per-region" capsule formulation [Stanton et al. 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12810917/) cover?
 2. Would a 20-locus set chosen from Nigerian data do better once it is cross-validated?
 3. Are the neonatal lineages and K loci a random subset of 840 Nigerian background genomes (493 human-infection genomes as the null pool)?
 4. Does K-locus diversity within lineages track recombination, including recombination that overlaps the capsule locus?
@@ -56,34 +56,6 @@ results/     everything is written here (created on first run)
 run_all.sh   runs 01-06 in manuscript order
 ```
 
-Run every script from the repository root. Seed: **2026**.
-
-## Which script makes which figure or table
-
-| Manuscript item | Script | Output (in `results/<folder>/`) |
-|---|---|---|
-| Fig 1a, 1b | 01 | `fig1/Fig1`, `Fig1a`, `Fig1b` |
-| Fig 2a, 2b | 02 | `fig2_cluster_sensitivity/Fig2ab_window_sensitivity` |
-| Fig 2c | 02 | `Fig2c_loci_affected_by_clustering` |
-| Suppl Fig 1a / 1b | 02 | `SuppFig1a_1c_calibration` (panel A) / `SuppFig1b_concordance` (panel A) |
-| Fig 3a, 3b | 03 | `fig3_vaccine_coverage/Fig3a_*`, `Fig3b_*` |
-| Fig 3c | 03 | `Fig3c_Klocus_per_ST` |
-| Fig 3d | 03 | `Fig3d_map_coverage_by_region` |
-| Suppl Fig 2 | 03 | `SuppFig2_ST_per_Klocus` |
-| Suppl Table 2 | 03 | `SuppTable2_isolates_in_clusters.csv` |
-| Fig 4 | 04 | `fig4_optimised_formulation/Fig4_optimised_formulation_raw` |
-| Suppl Fig 3 | 04 | `SuppFig3_optimised_formulation_cluster_adjusted` |
-| Suppl Table 3 | 04 | `SuppTable3_site_blocked_cv_by_site.csv` |
-| Suppl Fig 4a, 4b | 05 | `fig5_lineage_context/SuppFig4a_*`, `SuppFig4b_enrichment_vs_background` |
-| Table 1 | 05 | `Table1_random_subset_test.csv` |
-| Suppl Table 4 | 05 | `SuppTable4_enrichment_vs_null_pool.csv` |
-| Fig 5a / 5b / 5c | 05 | `Fig5a_K_diversity_by_lineage` / `Fig5b_rm_vs_K_richness` / `Fig5c_rm_masked_vs_unmasked` |
-| Fig 6 | 05 | `Fig6_cps_block_map` |
-| Suppl Fig 5 | 05 | `SuppFig5_masked_rm_vs_K_richness` |
-| Numbers in Results text | 03-06 | `*_summary.txt`, `descriptive_counts/` |
-
-`Extra_*` files are panels or composites not in the manuscript. The `*_summary.txt` files still use the original internal panel labels (e.g. "Fig 5e-5j"); this table is the authority. Suppl Table 1 is the metadata sheet supplied with the paper.
-
 ## Inputs and where they come from
 
 | File | Source |
@@ -121,8 +93,6 @@ bash run_all.sh
   unzip GCA_xxxxxxxxx.x.zip -d tmp && cp tmp/ncbi_dataset/data/GCA_xxxxxxxxx.x/*.fna assemblies/<isolate_id>.fasta
   ```
 - Genomes with an `ERR` accession (ENA sequencing reads): download the reads from ENA (for example with `enaBrowserTools` `enaDataGet -f fastq ERRxxxxxxx`) and assemble them with the assembler and settings given in the Methods of the paper.
-  <!-- TODO (authors): state assembler/version, e.g. Shovill/SPAdes -->
-- Genomes without a public accession (some neonatal and background isolates; see the accession columns in the spreadsheet) are not available from this route until they are deposited; see the data availability statement.
 
 **Steps 1-3**
 
@@ -143,8 +113,6 @@ mkdir -p results/pipeline && mv bactinspector_analysis_noref bactinspector_analy
 # 3. figures and tables
 bash run_all.sh
 ```
-
-**Status:** refactored from the scripts used for the paper (relative paths, shared settings, manuscript-numbered outputs, `stop()` instead of silent skipping). The analysis code was not changed, but the refactored set has not been executed end to end; compare its output with the published numbers before release. Cluster-definition code is still repeated in scripts 02-05 (kept identical to the originals so numbers do not move).
 
 ## Software
 
@@ -167,15 +135,11 @@ Random procedures (bootstrap, null draws, repeated cross-validation) use a fixed
 ## Notes for readers
 
 - Coverage describes sequenced isolates, not national prevalence. Regions are unevenly sampled (North West = one site) and region is confounded with study and period.
-- The 20-locus vaccine set was transcribed from Stanton et al. 2026.
+- The 20-locus vaccine set was transcribed from [Stanton et al. 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC12810917/).
 - Regional and period *p*-values are descriptive; isolates are not independent within sites and clusters.
 - Recombination analyses cover 20 lineages and are exploratory.
 
 ---
-
-## Data and ethics
-
-Genome accessions and metadata are in Suppl. Table 1. Ethical approval: UI/EC/24/0275 (structured survey) and UI/EC/22/0113 (GHRU retrospective surveillance), University of Ibadan/University College Hospital Research Ethics Committee.
 
 ## Licence
 
