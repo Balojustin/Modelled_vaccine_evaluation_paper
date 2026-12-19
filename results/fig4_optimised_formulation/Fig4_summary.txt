@@ -1,0 +1,417 @@
+FIGURE 4 SUMMARY: NIGERIAN-OPTIMISED 20-LOCUS FORMULATION
+=========================================================
+
+Generated 2026-12-18.
+
+1. METHOD
+---------
+
+- Nigerian-optimised set: the 20 most frequent typed K loci in the data (untypeable isolates cannot
+  be included but stay in the denominator).
+- Top 8 per region (Stanton et al.): the 20 loci that rank in the top 8 of any region. It is a
+  fixed set, so its coverage needs no cross-validation, although it was built partly from Nigerian
+  BARNARDS genomes that are in this dataset.
+- Apparent coverage: the optimised set scored on the same isolates used to choose it, which is
+  optimistic.
+- Site-blocked CV (primary): for each site, loci are ranked on all other sites and the top 20 are
+  scored on the held-out site; results are pooled across sites. Region-blocked CV does the same
+  leaving out whole geopolitical regions. Naive 10-fold CV (isolate-level, repeated) is shown for
+  comparison only: clones in training and test folds make it too optimistic.
+- Intervals: percentile intervals from 1000 resamples of sites with replacement, repeating the
+  whole selection and cross-validation procedure in each resample (resampled copies of a site are
+  held out together).
+- Fig 4a counts every isolate once. Fig 4b weights each isolate 1 / cluster size, so each genomic
+  cluster counts once (clusters: same site, Pathogenwatch <= 10 SNVs, dates <= 28 days apart,
+  undated isolates unclustered).
+- The main analysis uses all Nigerian neonatal isolates, including the BARNARDS genomes.
+  Sensitivity analysis: the whole comparison (set selection, cross-validation, bootstrap) is
+  repeated without sites NK and NN, whose Nigerian BARNARDS genomes overlap the data that Stanton
+  et al. used. Site NW (fewer than 10 isolates) was not tested by Stanton et al. and is kept.
+
+2. FIG 4A: RAW ISOLATES
+-----------------------
+
+Group: raw counts, each isolate weighted 1. Group size 183 (from 183 isolates at 15 sites).
+
+Nigerian-optimised 20-locus set
+...............................
+
+Rank  K locus  Isolates (weighted)  % of group  In top 8 per region set
+----  -------  -------------------  ----------  -----------------------
+1     KL102    27                   14.8        yes                    
+2     KL62     17                   9.3         yes                    
+3     KL105    13                   7.1         no                     
+4     KL28     10                   5.5         yes                    
+5     KL2      8                    4.4         yes                    
+6     KL53     7                    3.8         yes                    
+7     KL10     6                    3.3         yes                    
+8     KL116    6                    3.3         yes                    
+9     KL3      6                    3.3         no                     
+10    KL122    5                    2.7         no                     
+11    KL15     5                    2.7         yes                    
+12    KL19     5                    2.7         no                     
+13    KL24     5                    2.7         no                     
+14    KL25     5                    2.7         yes                    
+15    KL180    4                    2.2         no                     
+16    KL54     4                    2.2         no                     
+17    KL110    3                    1.6         no                     
+18    KL112    3                    1.6         yes                    
+19    KL183    3                    1.6         no                     
+20    KL30     3                    1.6         yes                    
+
+Cut-off: 16 loci rank strictly above the 20th place; 7 loci are tied at the cut-off count (3), so
+the set is not unique. Ties are broken alphabetically here. The tied loci are: KL110, KL112, KL183,
+KL30, KL52, KL57, KL8.
+
+Overlap with the top-8-per-region set
+.....................................
+
+Shared with the top-8-per-region set: 11 of 20 loci (Jaccard 0.38).
+
+In the optimised set and the top-8-per-region set: KL102, KL62, KL28, KL2, KL53, KL10, KL116, KL15,
+KL25, KL112, KL30.
+
+In the optimised set but not the top-8-per-region set: KL105, KL3, KL122, KL19, KL24, KL180, KL54,
+KL110, KL183.
+
+In the top-8-per-region set but not the optimised set: KL17, KL23, KL51, KL39, KL149, KL64, KL48,
+KL8, KL81 (not observed at all in these isolates: KL149, KL81).
+
+Coverage with 20 loci
+.....................
+
+Estimate                                             Coverage (%)  95% CI (site bootstrap)
+---------------------------------------------------  ------------  -----------------------
+Nigerian-optimised: apparent                         79.2          78.6 to 96.8           
+Nigerian-optimised: site-blocked CV                  46.4          33.1 to 73.9           
+Nigerian-optimised: region-blocked CV                46.4          28.7 to 72.4           
+Nigerian-optimised: naive 10-fold CV (leaks clones)  70.7          not estimated          
+Top 8 per region (Stanton et al.)                    60.1          43.6 to 73.0           
+
+Optimism and advantage
+......................
+
+Measure                                                         Estimate   95% CI (site bootstrap)
+--------------------------------------------------------------  ---------  -----------------------
+Optimism (apparent minus site-blocked CV)                       +32.8 pts  +20.9 to +54.2         
+Advantage over the top 8 per region set, apparent               +19.1 pts  +13.9 to +47.4         
+Advantage over the top 8 per region set, after site-blocked CV  -13.7 pts  -29.1 to +19.4         
+Share of apparent advantage retained after CV                   -71%       -184% to 47%           
+
+Held-out performance by site (site-blocked CV)
+..............................................
+
+Site   Region         Held-out n  Covered by optimised set  Covered by top 8 per region set
+-----  -------------  ----------  ------------------------  -------------------------------
+NN     North Central  34          12                        29                             
+OAUTH  South West     32          18                        22                             
+BUTH   South West     24          18                        18                             
+UCTH   South South    22          5                         8                              
+NK     North West     16          6                         6                              
+CLL    South West     13          1                         1                              
+UCH    South West     11          4                         5                              
+UITH   North Central  9           5                         5                              
+UPT    South South    6           6                         6                              
+MAUTH  North East     5           2                         3                              
+NW     North Central  4           3                         3                              
+UBTH   South South    3           3                         3                              
+LUTH   South West     2           2                         1                              
+AMH    South West     1           0                         0                              
+NAU    South East     1           0                         0                              
+
+3. FIG 4B: CLUSTER-ADJUSTED
+---------------------------
+
+Group: each isolate weighted 1 / cluster size. Group size 144 (from 183 isolates at 15 sites).
+
+Nigerian-optimised 20-locus set
+...............................
+
+Rank  K locus  Isolates (weighted)  % of group  In top 8 per region set
+----  -------  -------------------  ----------  -----------------------
+1     KL102    19                   13.2        yes                    
+2     KL62     14                   9.7         yes                    
+3     KL2      7                    4.9         yes                    
+4     KL28     7                    4.9         yes                    
+5     KL10     6                    4.2         yes                    
+6     KL105    5                    3.5         no                     
+7     KL116    5                    3.5         yes                    
+8     KL122    5                    3.5         no                     
+9     KL15     5                    3.5         yes                    
+10    KL24     5                    3.5         no                     
+11    KL25     4                    2.8         yes                    
+12    KL3      4                    2.8         no                     
+13    KL53     4                    2.8         yes                    
+14    KL54     4                    2.8         no                     
+15    KL110    3                    2.1         no                     
+16    KL112    3                    2.1         yes                    
+17    KL19     3                    2.1         no                     
+18    KL30     3                    2.1         yes                    
+19    KL108    2                    1.4         no                     
+20    KL13     2                    1.4         no                     
+
+Cut-off: 18 loci rank strictly above the 20th place; 12 loci are tied at the cut-off count (2), so
+the set is not unique. Ties are broken alphabetically here. The tied loci are: KL108, KL13, KL17,
+KL183, KL20, KL31, KL48, KL51, KL52, KL57, KL64, KL8.
+
+Overlap with the top-8-per-region set
+.....................................
+
+Shared with the top-8-per-region set: 11 of 20 loci (Jaccard 0.38).
+
+In the optimised set and the top-8-per-region set: KL102, KL62, KL2, KL28, KL10, KL116, KL15, KL25,
+KL53, KL112, KL30.
+
+In the optimised set but not the top-8-per-region set: KL105, KL122, KL24, KL3, KL54, KL110, KL19,
+KL108, KL13.
+
+In the top-8-per-region set but not the optimised set: KL17, KL23, KL51, KL39, KL149, KL64, KL48,
+KL8, KL81 (not observed at all in these isolates: KL149, KL81).
+
+Coverage with 20 loci
+.....................
+
+Estimate                                             Coverage (%)  95% CI (site bootstrap)
+---------------------------------------------------  ------------  -----------------------
+Nigerian-optimised: apparent                         76.4          75.7 to 95.8           
+Nigerian-optimised: site-blocked CV                  57.6          36.6 to 72.7           
+Nigerian-optimised: region-blocked CV                53.5          33.8 to 71.9           
+Nigerian-optimised: naive 10-fold CV (leaks clones)  68.4          not estimated          
+Top 8 per region (Stanton et al.)                    61.8          48.7 to 71.5           
+
+Optimism and advantage
+......................
+
+Measure                                                         Estimate   95% CI (site bootstrap)
+--------------------------------------------------------------  ---------  -----------------------
+Optimism (apparent minus site-blocked CV)                       +18.8 pts  +19.1 to +47.4         
+Advantage over the top 8 per region set, apparent               +14.6 pts  +12.9 to +38.2         
+Advantage over the top 8 per region set, after site-blocked CV  -4.2 pts   -25.2 to +11.5         
+Share of apparent advantage retained after CV                   -29%       -176% to 35%           
+
+Held-out performance by site (site-blocked CV)
+..............................................
+
+Site   Region         Held-out n  Covered by optimised set  Covered by top 8 per region set
+-----  -------------  ----------  ------------------------  -------------------------------
+NN     North Central  27          11                        22                             
+OAUTH  South West     27          16                        19                             
+UCTH   South South    17          8                         6                              
+BUTH   South West     15          12                        11                             
+NK     North West     14          6                         6                              
+UCH    South West     11          6                         5                              
+UITH   North Central  8           5                         5                              
+CLL    South West     5           2                         1                              
+MAUTH  North East     5           3                         3                              
+NW     North Central  4           4                         3                              
+UPT    South South    4           4                         4                              
+UBTH   South South    3           3                         3                              
+LUTH   South West     2           2                         1                              
+AMH    South West     1           0                         0                              
+NAU    South East     1           1                         0                              
+
+4. SENSITIVITY TO OVERLAP WITH THE STANTON ET AL. DATA: SUMMARY
+---------------------------------------------------------------
+
+Coverage (%) with 20 loci, all isolates and without sites NK and NN (their Nigerian BARNARDS
+genomes overlap the data used to build the top-8-per-region set). Intervals are site-bootstrap 95%
+intervals. Fewer sites make the intervals wider.
+
+Weighting         Data               Isolates (n)  Sites (n)  Top 8 per region     Optimised, apparent   Optimised, site-blocked CV  Advantage after CV, pts (95% CI)
+----------------  -----------------  ------------  ---------  -------------------  --------------------  --------------------------  --------------------------------
+Raw               all isolates       183           15         60.1 (43.6 to 73.0)  79.2 (78.6 to 96.8)   46.4 (33.1 to 73.9)         -13.7 (-29.1 to +19.4)          
+Raw               without NK and NN  133           13         56.4 (38.7 to 69.9)  88.0 (86.2 to 100.0)  66.9 (43.0 to 86.3)         +10.5 (-6.9 to +35.8)           
+Cluster-adjusted  all isolates       144           15         61.8 (48.7 to 71.5)  76.4 (75.7 to 95.8)   57.6 (36.6 to 72.7)         -4.2 (-25.2 to +11.5)           
+Cluster-adjusted  without NK and NN  103           13         59.2 (45.9 to 70.0)  85.4 (83.6 to 100.0)  66.0 (47.6 to 82.7)         +6.8 (-6.9 to +25.0)            
+
+5. SENSITIVITY, FIG 4A WITHOUT NK AND NN: RAW ISOLATES
+------------------------------------------------------
+
+Group: raw counts, each isolate weighted 1. Group size 133 (from 133 isolates at 13 sites).
+
+Nigerian-optimised 20-locus set
+...............................
+
+Rank  K locus  Isolates (weighted)  % of group  In top 8 per region set
+----  -------  -------------------  ----------  -----------------------
+1     KL102    23                   17.3        yes                    
+2     KL62     15                   11.3        yes                    
+3     KL105    13                   9.8         no                     
+4     KL2      7                    5.3         yes                    
+5     KL10     6                    4.5         yes                    
+6     KL19     5                    3.8         no                     
+7     KL24     5                    3.8         no                     
+8     KL3      5                    3.8         no                     
+9     KL122    4                    3.0         no                     
+10    KL180    4                    3.0         no                     
+11    KL25     4                    3.0         yes                    
+12    KL54     4                    3.0         no                     
+13    KL110    3                    2.3         no                     
+14    KL112    3                    2.3         yes                    
+15    KL15     3                    2.3         yes                    
+16    KL183    3                    2.3         no                     
+17    KL30     3                    2.3         yes                    
+18    KL8      3                    2.3         yes                    
+19    KL17     2                    1.5         yes                    
+20    KL20     2                    1.5         no                     
+
+Cut-off: 18 loci rank strictly above the 20th place; 4 loci are tied at the cut-off count (2), so
+the set is not unique. Ties are broken alphabetically here. The tied loci are: KL17, KL20, KL51,
+KL64.
+
+Overlap with the top-8-per-region set
+.....................................
+
+Shared with the top-8-per-region set: 10 of 20 loci (Jaccard 0.33).
+
+In the optimised set and the top-8-per-region set: KL102, KL62, KL2, KL10, KL25, KL112, KL15, KL30,
+KL8, KL17.
+
+In the optimised set but not the top-8-per-region set: KL105, KL19, KL24, KL3, KL122, KL180, KL54,
+KL110, KL183, KL20.
+
+In the top-8-per-region set but not the optimised set: KL23, KL51, KL39, KL149, KL64, KL48, KL28,
+KL81, KL116, KL53 (not observed at all in these isolates: KL23, KL39, KL149, KL81, KL116, KL53).
+
+Coverage with 20 loci
+.....................
+
+Estimate                                             Coverage (%)  95% CI (site bootstrap)
+---------------------------------------------------  ------------  -----------------------
+Nigerian-optimised: apparent                         88.0          86.2 to 100.0          
+Nigerian-optimised: site-blocked CV                  66.9          43.0 to 86.3           
+Nigerian-optimised: region-blocked CV                55.6          42.3 to 86.1           
+Nigerian-optimised: naive 10-fold CV (leaks clones)  80.6          not estimated          
+Top 8 per region (Stanton et al.)                    56.4          38.7 to 69.9           
+
+Optimism and advantage
+......................
+
+Measure                                                         Estimate   95% CI (site bootstrap)
+--------------------------------------------------------------  ---------  -----------------------
+Optimism (apparent minus site-blocked CV)                       +21.1 pts  +12.1 to +49.6         
+Advantage over the top 8 per region set, apparent               +31.6 pts  +24.2 to +57.4         
+Advantage over the top 8 per region set, after site-blocked CV  +10.5 pts  -6.9 to +35.8          
+Share of apparent advantage retained after CV                   33%        -22% to 71%            
+
+Held-out performance by site (site-blocked CV)
+..............................................
+
+Site   Region         Held-out n  Covered by optimised set  Covered by top 8 per region set
+-----  -------------  ----------  ------------------------  -------------------------------
+OAUTH  South West     32          20                        22                             
+BUTH   South West     24          19                        18                             
+UCTH   South South    22          8                         8                              
+CLL    South West     13          13                        1                              
+UCH    South West     11          6                         5                              
+UITH   North Central  9           4                         5                              
+UPT    South South    6           6                         6                              
+MAUTH  North East     5           3                         3                              
+NW     North Central  4           4                         3                              
+UBTH   South South    3           3                         3                              
+LUTH   South West     2           2                         1                              
+AMH    South West     1           0                         0                              
+NAU    South East     1           1                         0                              
+
+6. SENSITIVITY, FIG 4B WITHOUT NK AND NN: CLUSTER-ADJUSTED
+----------------------------------------------------------
+
+Group: each isolate weighted 1 / cluster size. Group size 103 (from 133 isolates at 13 sites).
+
+Nigerian-optimised 20-locus set
+...............................
+
+Rank  K locus  Isolates (weighted)  % of group  In top 8 per region set
+----  -------  -------------------  ----------  -----------------------
+1     KL102    15                   14.6        yes                    
+2     KL62     12                   11.7        yes                    
+3     KL10     6                    5.8         yes                    
+4     KL2      6                    5.8         yes                    
+5     KL105    5                    4.9         no                     
+6     KL24     5                    4.9         no                     
+7     KL122    4                    3.9         no                     
+8     KL54     4                    3.9         no                     
+9     KL110    3                    2.9         no                     
+10    KL112    3                    2.9         yes                    
+11    KL15     3                    2.9         yes                    
+12    KL19     3                    2.9         no                     
+13    KL25     3                    2.9         yes                    
+14    KL3      3                    2.9         no                     
+15    KL30     3                    2.9         yes                    
+16    KL17     2                    1.9         yes                    
+17    KL183    2                    1.9         no                     
+18    KL20     2                    1.9         no                     
+19    KL51     2                    1.9         yes                    
+20    KL64     2                    1.9         yes                    
+
+Cut-off: 15 loci rank strictly above the 20th place; 6 loci are tied at the cut-off count (2), so
+the set is not unique. Ties are broken alphabetically here. The tied loci are: KL17, KL183, KL20,
+KL51, KL64, KL8.
+
+Overlap with the top-8-per-region set
+.....................................
+
+Shared with the top-8-per-region set: 11 of 20 loci (Jaccard 0.38).
+
+In the optimised set and the top-8-per-region set: KL102, KL62, KL10, KL2, KL112, KL15, KL25, KL30,
+KL17, KL51, KL64.
+
+In the optimised set but not the top-8-per-region set: KL105, KL24, KL122, KL54, KL110, KL19, KL3,
+KL183, KL20.
+
+In the top-8-per-region set but not the optimised set: KL23, KL39, KL149, KL48, KL28, KL8, KL81,
+KL116, KL53 (not observed at all in these isolates: KL23, KL39, KL149, KL81, KL116, KL53).
+
+Coverage with 20 loci
+.....................
+
+Estimate                                             Coverage (%)  95% CI (site bootstrap)
+---------------------------------------------------  ------------  -----------------------
+Nigerian-optimised: apparent                         85.4          83.6 to 100.0          
+Nigerian-optimised: site-blocked CV                  66.0          47.6 to 82.7           
+Nigerian-optimised: region-blocked CV                59.2          48.0 to 84.4           
+Nigerian-optimised: naive 10-fold CV (leaks clones)  74.4          not estimated          
+Top 8 per region (Stanton et al.)                    59.2          45.9 to 70.0           
+
+Optimism and advantage
+......................
+
+Measure                                                         Estimate   95% CI (site bootstrap)
+--------------------------------------------------------------  ---------  -----------------------
+Optimism (apparent minus site-blocked CV)                       +19.4 pts  +13.5 to +41.9         
+Advantage over the top 8 per region set, apparent               +26.2 pts  +23.1 to +47.6         
+Advantage over the top 8 per region set, after site-blocked CV  +6.8 pts   -6.9 to +25.0          
+Share of apparent advantage retained after CV                   26%        -25% to 60%            
+
+Held-out performance by site (site-blocked CV)
+..............................................
+
+Site   Region         Held-out n  Covered by optimised set  Covered by top 8 per region set
+-----  -------------  ----------  ------------------------  -------------------------------
+OAUTH  South West     27          17                        19                             
+UCTH   South South    17          8                         6                              
+BUTH   South West     15          14                        11                             
+UCH    South West     11          6                         5                              
+UITH   North Central  8           4                         5                              
+CLL    South West     5           2                         1                              
+MAUTH  North East     5           3                         3                              
+NW     North Central  4           4                         3                              
+UPT    South South    4           4                         4                              
+UBTH   South South    3           3                         3                              
+LUTH   South West     2           2                         1                              
+AMH    South West     1           0                         0                              
+NAU    South East     1           1                         0                              
+
+7. INTERPRETATION NOTES
+-----------------------
+
+- The apparent advantage of a set chosen on the same data is largely an artefact of fitting: rare
+  loci seen once or twice are picked up in training data but do not recur at other sites.
+- With about 15 sites, many with very few isolates, the cross-validated estimates and the intervals
+  are wide. A negative or zero cross-validated advantage means the data cannot show that a
+  Nigeria-specific set would beat the top-8-per-region set, not that it would be worse.
+- The top-8-per-region set contains loci contributed by Nigerian BARNARDS clones (for example KL28,
+  KL53 and KL116). Its coverage at those sites is therefore itself optimistic; the sensitivity
+  analysis (sections 4 to 6) repeats the comparison without sites NK and NN.
+- Cross-reactivity between K types is not modelled; coverage here assumes exact locus matches.
+

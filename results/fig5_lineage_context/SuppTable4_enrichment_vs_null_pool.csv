@@ -1,0 +1,19 @@
+Comparison,Type,Item,Neonatal n,Pool n,Odds ratio (95% CI),BH q
+National (all isolates),K locus,KL28,10,1,19.9 (3.6 to 110.9),< 0.001
+National (all isolates),K locus,KL53,7,2,8.4 (2.0 to 35.3),0.011
+National (all isolates),K locus,KL105,13,8,4.5 (1.9 to 10.9),0.006
+National (all isolates),Sequence type,ST442,6,0,36.1 (2.0 to 644.9),0.003
+National (all isolates),Sequence type,ST36,17,3,14.7 (4.6 to 47.0),< 0.001
+National (all isolates),Sequence type,ST464,7,2,8.4 (2.0 to 35.3),0.008
+National (all isolates),Sequence type,ST11,14,11,3.6 (1.6 to 7.9),0.008
+National (cluster-adjusted),K locus,KL28,7,1,17.9 (3.1 to 104.4),0.002
+National (cluster-adjusted),Sequence type,ST36,10,3,10.9 (3.2 to 37.2),< 0.001
+South West (all isolates),K locus,KL105,13,7,11.3 (4.5 to 28.6),< 0.001
+South West (all isolates),K locus,KL102,22,54,2.7 (1.5 to 4.6),0.005
+South West (all isolates),Sequence type,ST36,16,3,31.2 (9.6 to 101.6),< 0.001
+South West (all isolates),Sequence type,ST11,13,10,8.0 (3.4 to 18.7),< 0.001
+South West (all isolates),Sequence type,ST13,5,4,6.9 (2.0 to 24.7),0.010
+South West (cluster-adjusted),K locus,KL105,5,7,5.7 (1.8 to 17.9),0.026
+South West (cluster-adjusted),K locus,KL102,14,54,2.2 (1.2 to 4.3),0.039
+South West (cluster-adjusted),Sequence type,ST36,9,3,23.1 (6.6 to 81.3),< 0.001
+South West (cluster-adjusted),Sequence type,ST11,5,10,4.1 (1.4 to 11.9),0.048

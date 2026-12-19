@@ -1,0 +1,57 @@
+site,region,n,optimised_covered,top8_covered,weighting,data
+NN,North Central,34,12,29,Raw isolates,With all sites
+OAUTH,South West,32,18,22,Raw isolates,With all sites
+BUTH,South West,24,18,18,Raw isolates,With all sites
+UCTH,South South,22,5,8,Raw isolates,With all sites
+NK,North West,16,6,6,Raw isolates,With all sites
+CLL,South West,13,1,1,Raw isolates,With all sites
+UCH,South West,11,4,5,Raw isolates,With all sites
+UITH,North Central,9,5,5,Raw isolates,With all sites
+UPT,South South,6,6,6,Raw isolates,With all sites
+MAUTH,North East,5,2,3,Raw isolates,With all sites
+NW,North Central,4,3,3,Raw isolates,With all sites
+UBTH,South South,3,3,3,Raw isolates,With all sites
+LUTH,South West,2,2,1,Raw isolates,With all sites
+AMH,South West,1,0,0,Raw isolates,With all sites
+NAU,South East,1,0,0,Raw isolates,With all sites
+OAUTH,South West,32,20,22,Raw isolates,Without NK and NN
+BUTH,South West,24,19,18,Raw isolates,Without NK and NN
+UCTH,South South,22,8,8,Raw isolates,Without NK and NN
+CLL,South West,13,13,1,Raw isolates,Without NK and NN
+UCH,South West,11,6,5,Raw isolates,Without NK and NN
+UITH,North Central,9,4,5,Raw isolates,Without NK and NN
+UPT,South South,6,6,6,Raw isolates,Without NK and NN
+MAUTH,North East,5,3,3,Raw isolates,Without NK and NN
+NW,North Central,4,4,3,Raw isolates,Without NK and NN
+UBTH,South South,3,3,3,Raw isolates,Without NK and NN
+LUTH,South West,2,2,1,Raw isolates,Without NK and NN
+AMH,South West,1,0,0,Raw isolates,Without NK and NN
+NAU,South East,1,1,0,Raw isolates,Without NK and NN
+NN,North Central,26.999999999999996,11,22,Cluster-adjusted,With all sites
+OAUTH,South West,26.999999999999996,16,19,Cluster-adjusted,With all sites
+UCTH,South South,17,8,6,Cluster-adjusted,With all sites
+BUTH,South West,14.999999999999996,12,11,Cluster-adjusted,With all sites
+NK,North West,14,6,6,Cluster-adjusted,With all sites
+UCH,South West,11,6,5,Cluster-adjusted,With all sites
+UITH,North Central,8,5,5,Cluster-adjusted,With all sites
+CLL,South West,5,2,1,Cluster-adjusted,With all sites
+MAUTH,North East,5,3,3,Cluster-adjusted,With all sites
+NW,North Central,4,4,3,Cluster-adjusted,With all sites
+UPT,South South,4,4,4,Cluster-adjusted,With all sites
+UBTH,South South,3,3,3,Cluster-adjusted,With all sites
+LUTH,South West,2,2,1,Cluster-adjusted,With all sites
+AMH,South West,1,0,0,Cluster-adjusted,With all sites
+NAU,South East,1,1,0,Cluster-adjusted,With all sites
+OAUTH,South West,26.999999999999996,17,19,Cluster-adjusted,Without NK and NN
+UCTH,South South,17,8,6,Cluster-adjusted,Without NK and NN
+BUTH,South West,14.999999999999996,14,11,Cluster-adjusted,Without NK and NN
+UCH,South West,11,6,5,Cluster-adjusted,Without NK and NN
+UITH,North Central,8,4,5,Cluster-adjusted,Without NK and NN
+CLL,South West,5,2,1,Cluster-adjusted,Without NK and NN
+MAUTH,North East,5,3,3,Cluster-adjusted,Without NK and NN
+NW,North Central,4,4,3,Cluster-adjusted,Without NK and NN
+UPT,South South,4,4,4,Cluster-adjusted,Without NK and NN
+UBTH,South South,3,3,3,Cluster-adjusted,Without NK and NN
+LUTH,South West,2,2,1,Cluster-adjusted,Without NK and NN
+AMH,South West,1,0,0,Cluster-adjusted,Without NK and NN
+NAU,South East,1,1,0,Cluster-adjusted,Without NK and NN

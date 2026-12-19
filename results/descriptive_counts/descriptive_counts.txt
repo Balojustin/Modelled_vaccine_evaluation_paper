@@ -1,0 +1,38 @@
+
+== Collection ==
+Isolates: 183; sites: 15; states: 12; regions: 6
+Years: 2016-2026
+Host tissue: Blood 179; Cerebrospinal fluid 4
+
+== Vaccine-set coverage (point estimates, raw count; intervals come from script 03) ==
+All isolates: 110/183 (60.1%)
+Study BARNARDS: 38/54 (70.4%)
+Study GHRU retro: 26/51 (51.0%)
+Study Structured survey: 46/78 (59.0%)
+Period Era 1: 62/98 (63.3%)
+Period Era 2: 48/85 (56.5%)
+
+== Resistance genes ==
+ESBL gene carriers: 154/183 (84.2%)
+Carbapenemase gene carriers: 47/183 (25.7%)
+CTX-M-15: 144
+NDM-1: 22
+NDM-5: 18
+NDM-7: 7
+OXA-181: 0
+OXA-48: 0
+
+== Lineages and capsule types ==
+Distinct STs: 64; singleton STs: 36
+Top STs: ST36 (17), ST11 (14), ST15 (13), ST307 (9), ST39 (7), ST464 (7), ST530 (7), ST13 (6)
+Distinct K loci: 44
+Top K loci: KL102 (27), KL62 (17), KL105 (13), KL28 (10), KL2 (8), KL53 (7), KL10 (6), KL116 (6)
+Untypeable / no K locus call: 0
+
+== Region x study ==
+
+== Clusters (primary rule: same site, PW <= 10 SNVs, <= 28 days) ==
+Isolates in clusters: 59 of 183 (32.2%)
+Multi-isolate clusters: 20; size range 2-9; median 2
+Sites with clusters: 8
+Independent units after cluster adjustment: 144

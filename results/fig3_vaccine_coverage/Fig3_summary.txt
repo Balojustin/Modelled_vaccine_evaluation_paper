@@ -1,0 +1,324 @@
+FIGURE 2 SUMMARY: K-LOCUS COVERAGE OF THE TOP-8-PER-REGION SET
+==============================================================
+
+Generated 2026-12-18.
+
+1. DEFINITIONS
+--------------
+
+- All isolates: every neonatal isolate (raw counts).
+- ESBL-carrying and carbapenemase-producing: from the Kleborate Bla_ESBL_acquired and
+  Bla_Carb_acquired columns (gene detected when the entry is not "-"). An isolate can be in both
+  groups.
+- Isolates in clusters: every isolate that belongs to a multi-isolate cluster, counted in full.
+  Clusters = same site, Pathogenwatch <= 10 SNVs, collection dates <= 28 days apart; isolates
+  without a full collection date stay unclustered. The list of these isolates is in
+  Fig2_isolates_in_clusters.csv.
+- Covered: the K locus is one of the 20 loci in the vaccine set. Untypeable isolates are counted as
+  not covered.
+- Raw coverage: each isolate has weight 1. Cluster-adjusted coverage: each isolate has weight 1 /
+  cluster size within its group, so each cluster contributes a total weight of 1; isolates outside
+  clusters are singleton clusters.
+- Intervals for coverage: percentile 95% intervals from 10000 bootstrap replicates. Primary: site
+  bootstrap (sites resampled with replacement, clusters kept intact within sites), recalculating
+  the weighted estimate in each replicate. Sensitivity and regional estimates: cluster bootstrap
+  stratified by site (clusters resampled within sites, sites fixed). Per-locus proportions
+  (sections 3 and 4) use Wilson 95% intervals on unweighted counts; they are descriptive and ignore
+  clustering.
+
+Vaccine set (20 loci): KL2, KL102, KL25, KL15, KL62, KL30, KL10, KL17, KL23, KL51, KL112, KL39,
+KL149, KL64, KL48, KL28, KL8, KL81, KL116, KL53.
+
+Vaccine loci not observed in any isolate: KL149, KL81.
+
+Isolates in multi-isolate clusters: 59 of 183 (20 clusters).
+
+2. COVERAGE BY GROUP (FIG 2A AND 2B)
+------------------------------------
+
+Group                    Estimate          Isolates (n)  Clusters (n)  Sites (n)  % covered  95% CI, site bootstrap (primary)  95% CI, cluster bootstrap within sites  Wilson 95% CI (raw only; ignores clustering)
+-----------------------  ----------------  ------------  ------------  ---------  ---------  --------------------------------  --------------------------------------  --------------------------------------------
+All isolates             Raw               183           144           15         60.1       60.1% (42.9–73.3)                 60.1% (51.1–69.1)                       60.1% (52.9–66.9)                           
+All isolates             Cluster-adjusted  183           144           15         61.8       61.8% (48.0–72.2)                 61.8% (54.9–68.8)                       -                                           
+ESBL-carrying            Raw               154           118           14         63.0       63.0% (44.0–77.6)                 63.0% (53.3–73.0)                       63.0% (55.1–70.2)                           
+ESBL-carrying            Cluster-adjusted  154           118           14         66.1       66.1% (50.7–78.0)                 66.1% (58.5–73.7)                       -                                           
+Carbapenemase-producing  Raw               47            31            8          57.4       57.4% (15.4–85.7)                 57.4% (39.2–78.4)                       57.4% (43.3–70.5)                           
+Carbapenemase-producing  Cluster-adjusted  47            31            8          64.5       64.5% (30.0–81.2)                 64.5% (51.6–77.4)                       -                                           
+Isolates in clusters     Raw               59            20            8          57.6       57.6% (25.0–81.8)                 57.6% (41.4–73.2)                       57.6% (44.9–69.4)                           
+Isolates in clusters     Cluster-adjusted  59            20            8          65.0       65.0% (33.3–85.0)                 65.0% (50.0–80.0)                       -                                           
+
+2b. Bootstrap stability
+.......................
+
+Percentile intervals use 10000 replicates (seed 2026). Valid replicates (non-zero denominator) for
+the site bootstrap: 10000 to 10000. The distributions are in Fig2_bootstrap_distributions.png. With
+15 sites, many of them small, the site bootstrap is unstable: the largest sites hold a large share
+of the isolates and each replicate can drop or duplicate them.
+
+Leave-one-site-out coverage, all isolates: 54.4% to 64.1% (lowest when NN is removed, highest when
+CLL is removed; all-isolate estimate 60.1%).
+
+3. VACCINE LOCI BY GROUP (FIG 2A): count; % of group (95% CI)
+-------------------------------------------------------------
+
+K locus  All isolates           ESBL-carrying          Carbapenemase-producing  Isolates in clusters 
+-------  ---------------------  ---------------------  -----------------------  ---------------------
+KL102    27; 14.8% (10.3–20.6)  25; 16.2% (11.2–22.9)  4; 8.5% (3.4–19.9)       11; 18.6% (10.7–30.4)
+KL62     17; 9.3% (5.9–14.4)    14; 9.1% (5.5–14.7)    0; 0.0% (0.0–7.6)        5; 8.5% (3.7–18.4)   
+KL28     10; 5.5% (3.0–9.8)     8; 5.2% (2.7–9.9)      9; 19.1% (10.4–32.5)     5; 8.5% (3.7–18.4)   
+KL2      8; 4.4% (2.2–8.4)      8; 5.2% (2.7–9.9)      0; 0.0% (0.0–7.6)        2; 3.4% (0.9–11.5)   
+KL53     7; 3.8% (1.9–7.7)      7; 4.5% (2.2–9.1)      7; 14.9% (7.4–27.7)      5; 8.5% (3.7–18.4)   
+KL10     6; 3.3% (1.5–7.0)      4; 2.6% (1.0–6.5)      0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)    
+KL116    6; 3.3% (1.5–7.0)      6; 3.9% (1.8–8.2)      3; 6.4% (2.2–17.2)       2; 3.4% (0.9–11.5)   
+KL15     5; 2.7% (1.2–6.2)      4; 2.6% (1.0–6.5)      1; 2.1% (0.4–11.1)       0; 0.0% (0.0–6.1)    
+KL25     5; 2.7% (1.2–6.2)      5; 3.2% (1.4–7.4)      0; 0.0% (0.0–7.6)        2; 3.4% (0.9–11.5)   
+KL112    3; 1.6% (0.6–4.7)      3; 1.9% (0.7–5.6)      1; 2.1% (0.4–11.1)       0; 0.0% (0.0–6.1)    
+KL30     3; 1.6% (0.6–4.7)      2; 1.3% (0.4–4.6)      0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)    
+KL8      3; 1.6% (0.6–4.7)      3; 1.9% (0.7–5.6)      1; 2.1% (0.4–11.1)       2; 3.4% (0.9–11.5)   
+KL17     2; 1.1% (0.3–3.9)      2; 1.3% (0.4–4.6)      1; 2.1% (0.4–11.1)       0; 0.0% (0.0–6.1)    
+KL48     2; 1.1% (0.3–3.9)      2; 1.3% (0.4–4.6)      0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)    
+KL51     2; 1.1% (0.3–3.9)      1; 0.6% (0.1–3.6)      0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)    
+KL64     2; 1.1% (0.3–3.9)      1; 0.6% (0.1–3.6)      0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)    
+KL23     1; 0.5% (0.1–3.0)      1; 0.6% (0.1–3.6)      0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)    
+KL39     1; 0.5% (0.1–3.0)      1; 0.6% (0.1–3.6)      0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)    
+KL149    0; 0.0% (0.0–2.1)      0; 0.0% (0.0–2.4)      0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)    
+KL81     0; 0.0% (0.0–2.1)      0; 0.0% (0.0–2.4)      0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)    
+
+4. UNCOVERED LOCI BY GROUP (FIG 2B): count; % of group (95% CI)
+---------------------------------------------------------------
+
+K locus          All isolates         ESBL-carrying        Carbapenemase-producing  Isolates in clusters
+---------------  -------------------  -------------------  -----------------------  --------------------
+KL105            13; 7.1% (4.2–11.8)  13; 8.4% (5.0–13.9)  12; 25.5% (15.3–39.5)    9; 15.3% (8.2–26.5) 
+KL3              6; 3.3% (1.5–7.0)    6; 3.9% (1.8–8.2)    1; 2.1% (0.4–11.1)       3; 5.1% (1.7–13.9)  
+KL122            5; 2.7% (1.2–6.2)    4; 2.6% (1.0–6.5)    0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)   
+KL19             5; 2.7% (1.2–6.2)    5; 3.2% (1.4–7.4)    0; 0.0% (0.0–7.6)        3; 5.1% (1.7–13.9)  
+KL24             5; 2.7% (1.2–6.2)    5; 3.2% (1.4–7.4)    0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)   
+KL180            4; 2.2% (0.9–5.5)    4; 2.6% (1.0–6.5)    0; 0.0% (0.0–7.6)        4; 6.8% (2.7–16.2)  
+KL54             4; 2.2% (0.9–5.5)    2; 1.3% (0.4–4.6)    0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)   
+KL110            3; 1.6% (0.6–4.7)    3; 1.9% (0.7–5.6)    0; 0.0% (0.0–7.6)        0; 0.0% (0.0–6.1)   
+KL183            3; 1.6% (0.6–4.7)    3; 1.9% (0.7–5.6)    3; 6.4% (2.2–17.2)       2; 3.4% (0.9–11.5)  
+KL52             3; 1.6% (0.6–4.7)    2; 1.3% (0.4–4.6)    0; 0.0% (0.0–7.6)        2; 3.4% (0.9–11.5)  
+KL57             3; 1.6% (0.6–4.7)    0; 0.0% (0.0–2.4)    0; 0.0% (0.0–7.6)        2; 3.4% (0.9–11.5)  
+KL108            2; 1.1% (0.3–3.9)    1; 0.6% (0.1–3.6)    2; 4.3% (1.2–14.2)       0; 0.0% (0.0–6.1)   
+Other uncovered  17; 9.3% (5.9–14.4)  9; 5.8% (3.1–10.7)   2; 4.3% (1.2–14.2)       0; 0.0% (0.0–6.1)   
+
+5. COVERAGE BY REGION (FIG 2E) AND SIGNIFICANCE TESTS
+-----------------------------------------------------
+
+Regions with at least 10 isolates are compared. Coverage = isolates whose K locus is in the vaccine
+set.
+
+5a. All isolates
+----------------
+
+Region         Isolates (n)  Covered  Not covered  Clusters (n)  Sites (n)  % covered (95% CI, cluster bootstrap)  % covered, cluster-adjusted (95% CI)
+-------------  ------------  -------  -----------  ------------  ---------  -------------------------------------  ------------------------------------
+South West     83            47       36           61            6          56.6% (41.9–72.3)                      60.7% (49.2–72.1)                   
+North Central  47            37       10           39            3          78.7% (65.2–90.2)                      76.9% (64.1–89.7)                   
+South South    31            17       14           24            3          54.8% (35.9–74.2)                      54.2% (37.5–70.8)                   
+North West     16            6        10           14            1          37.5% (14.3–64.3)                      42.9% (21.3–71.4)                   
+
+Overall test of equal coverage across the 4 regions: Fisher exact test p = 0.010; chi-square test
+(df = 3) X2 = 11.01, p = 0.012; Cramer's V = 0.25.
+
+Pairwise comparisons (difference = first region minus second; Newcombe 95% CI; Fisher exact p; Holm adjustment across all pairs):
+
+Comparison                    Difference, percentage points (95% CI)  Fisher p  Holm-adjusted p
+----------------------------  --------------------------------------  --------  ---------------
+South West vs North Central   -22.1 (-36.3 to -5.1)                   0.013     0.066          
+South West vs South South     +1.8 (-17.5 to 21.6)                    1.000     1.000          
+South West vs North West      +19.1 (-7.0 to 40.7)                    0.181     0.544          
+North Central vs South South  +23.9 (2.9 to 43.3)                     0.044     0.175          
+North Central vs North West   +41.2 (13.7 to 62.4)                    0.004     0.026          
+South South vs North West     +17.3 (-12.0 to 42.2)                   0.359     0.717          
+
+5b. One isolate per cluster (isolates outside clusters kept)
+------------------------------------------------------------
+
+Region         Isolates (n)  Covered  Not covered  Clusters (n)  Sites (n)  % covered (95% CI, cluster bootstrap)
+-------------  ------------  -------  -----------  ------------  ---------  -------------------------------------
+South West     61            37       24           61            6          60.7% (49.2–72.1)                    
+North Central  39            30       9            39            3          76.9% (64.1–89.7)                    
+South South    24            13       11           24            3          54.2% (37.5–70.8)                    
+North West     14            6        8            14            1          42.9% (21.3–71.4)                    
+
+Overall test of equal coverage across the 4 regions: Fisher exact test p = 0.083; chi-square test
+(df = 3) X2 = 6.55, p = 0.088; Cramer's V = 0.22.
+
+Pairwise comparisons (difference = first region minus second; Newcombe 95% CI; Fisher exact p; Holm adjustment across all pairs):
+
+Comparison                    Difference, percentage points (95% CI)  Fisher p  Holm-adjusted p
+----------------------------  --------------------------------------  --------  ---------------
+South West vs North Central   -16.3 (-32.6 to 2.7)                    0.127     0.508          
+South West vs South South     +6.5 (-15.4 to 28.7)                    0.630     1.000          
+South West vs North West      +17.8 (-9.8 to 42.1)                    0.247     0.740          
+North Central vs South South  +22.8 (-0.8 to 44.5)                    0.094     0.468          
+North Central vs North West   +34.1 (5.2 to 57.9)                     0.042     0.252          
+South South vs North West     +11.3 (-19.8 to 39.3)                   0.737     1.000          
+
+Interval method: regional intervals use the cluster bootstrap stratified by site (sites fixed),
+because a site bootstrap cannot be applied to a region with one site (North West) and is unstable
+with two or three. Interpretation: these tests compare the sequenced isolates, not national
+prevalence. The Fisher, chi-square and Newcombe calculations treat isolates as independent, so the
+all-isolate p-values are likely too small; the one-per-cluster analysis reduces but does not remove
+this. Region is also largely confounded with collection period and with study and site, so a
+difference between regions cannot be attributed to geography alone. Treat the p-values as
+descriptive.
+
+6. DIVERSITY INDICES (FIG 2C AND 2D)
+------------------------------------
+
+Shannon = natural-log Shannon index. Simpson (unbiased) = 1 - sum n(n-1) / [N(N-1)]. Effective n =
+exp(Shannon). Evenness = Shannon / ln(richness). Strata with fewer than two isolates are omitted.
+Indices from small strata are imprecise and should be read with the isolate count.
+
+6a. Overall
+...........
+
+Measure                             n    richness  Shannon  Simpson (unbiased)  Inverse Simpson  Effective n (exp H)  Evenness
+----------------------------------  ---  --------  -------  ------------------  ---------------  -------------------  --------
+ST diversity, all isolates          183  64        3.70     0.97                27.56            40.46                0.89    
+ST diversity, one per cluster       144  64        3.82     0.98                32.91            45.46                0.92    
+K-locus diversity, all isolates     183  44        3.34     0.95                18.89            28.31                0.88    
+K-locus diversity, one per cluster  144  44        3.42     0.96                21.20            30.58                0.90    
+
+6b. Fig 2c: ST diversity within each K locus, all isolates
+..........................................................
+
+KL     n   richness  Shannon  Simpson (unbiased)  Inverse Simpson  Effective n (exp H)  Evenness
+-----  --  --------  -------  ------------------  ---------------  -------------------  --------
+KL102  27  4         0.92     0.56                2.15             2.51                 0.66    
+KL62   17  6         1.56     0.79                3.96             4.77                 0.87    
+KL105  13  2         0.27     0.15                1.17             1.31                 0.39    
+KL28   10  2         0.67     0.53                1.92             1.96                 0.97    
+KL2    8   3         0.90     0.61                2.13             2.46                 0.82    
+KL53   7   1         -0.00    0.00                1.00             1.00                 -       
+KL10   6   3         0.87     0.60                2.00             2.38                 0.79    
+KL116  6   3         1.01     0.73                2.57             2.75                 0.92    
+KL3    6   1         -0.00    0.00                1.00             1.00                 -       
+KL122  5   4         1.33     0.90                3.57             3.79                 0.96    
+KL15   5   3         1.05     0.80                2.78             2.87                 0.96    
+KL19   5   1         -0.00    0.00                1.00             1.00                 -       
+KL24   5   3         0.95     0.70                2.27             2.59                 0.86    
+KL25   5   2         0.50     0.40                1.47             1.65                 0.72    
+KL180  4   1         -0.00    0.00                1.00             1.00                 -       
+KL54   4   4         1.39     1.00                4.00             4.00                 1.00    
+KL110  3   3         1.10     1.00                3.00             3.00                 1.00    
+KL112  3   2         0.64     0.67                1.80             1.89                 0.92    
+KL183  3   1         -0.00    0.00                1.00             1.00                 -       
+KL30   3   2         0.64     0.67                1.80             1.89                 0.92    
+KL52   3   2         0.64     0.67                1.80             1.89                 0.92    
+KL57   3   2         0.64     0.67                1.80             1.89                 0.92    
+KL8    3   2         0.64     0.67                1.80             1.89                 0.92    
+KL108  2   1         -0.00    0.00                1.00             1.00                 -       
+KL13   2   2         0.69     1.00                2.00             2.00                 1.00    
+KL17   2   1         -0.00    0.00                1.00             1.00                 -       
+KL20   2   1         -0.00    0.00                1.00             1.00                 -       
+KL31   2   1         -0.00    0.00                1.00             1.00                 -       
+KL48   2   1         -0.00    0.00                1.00             1.00                 -       
+KL51   2   2         0.69     1.00                2.00             2.00                 1.00    
+KL64   2   2         0.69     1.00                2.00             2.00                 1.00    
+
+6c. Fig 2c: ST diversity within each K locus, one isolate per cluster (isolates outside clusters kept)
+......................................................................................................
+
+KL     n   richness  Shannon  Simpson (unbiased)  Inverse Simpson  Effective n (exp H)  Evenness
+-----  --  --------  -------  ------------------  ---------------  -------------------  --------
+KL102  19  4         1.03     0.63                2.46             2.80                 0.74    
+KL62   14  6         1.63     0.84                4.45             5.11                 0.91    
+KL2    7   3         0.96     0.67                2.33             2.60                 0.87    
+KL28   7   2         0.68     0.57                1.96             1.98                 0.99    
+KL10   6   3         0.87     0.60                2.00             2.38                 0.79    
+KL105  5   2         0.50     0.40                1.47             1.65                 0.72    
+KL116  5   3         1.05     0.80                2.78             2.87                 0.96    
+KL122  5   4         1.33     0.90                3.57             3.79                 0.96    
+KL15   5   3         1.05     0.80                2.78             2.87                 0.96    
+KL24   5   3         0.95     0.70                2.27             2.59                 0.86    
+KL25   4   2         0.56     0.50                1.60             1.75                 0.81    
+KL3    4   1         -0.00    0.00                1.00             1.00                 -       
+KL53   4   1         -0.00    0.00                1.00             1.00                 -       
+KL54   4   4         1.39     1.00                4.00             4.00                 1.00    
+KL110  3   3         1.10     1.00                3.00             3.00                 1.00    
+KL112  3   2         0.64     0.67                1.80             1.89                 0.92    
+KL19   3   1         -0.00    0.00                1.00             1.00                 -       
+KL30   3   2         0.64     0.67                1.80             1.89                 0.92    
+KL108  2   1         -0.00    0.00                1.00             1.00                 -       
+KL13   2   2         0.69     1.00                2.00             2.00                 1.00    
+KL17   2   1         -0.00    0.00                1.00             1.00                 -       
+KL183  2   1         -0.00    0.00                1.00             1.00                 -       
+KL20   2   1         -0.00    0.00                1.00             1.00                 -       
+KL31   2   1         -0.00    0.00                1.00             1.00                 -       
+KL48   2   1         -0.00    0.00                1.00             1.00                 -       
+KL51   2   2         0.69     1.00                2.00             2.00                 1.00    
+KL52   2   2         0.69     1.00                2.00             2.00                 1.00    
+KL57   2   2         0.69     1.00                2.00             2.00                 1.00    
+KL64   2   2         0.69     1.00                2.00             2.00                 1.00    
+KL8    2   2         0.69     1.00                2.00             2.00                 1.00    
+
+6d. Fig 2d: K-locus diversity within each ST, all isolates
+..........................................................
+
+ST      n   richness  Shannon  Simpson (unbiased)  Inverse Simpson  Effective n (exp H)  Evenness
+------  --  --------  -------  ------------------  ---------------  -------------------  --------
+ST36    17  2         0.22     0.12                1.12             1.25                 0.32    
+ST11    14  3         0.51     0.27                1.34             1.66                 0.46    
+ST15    13  5         1.48     0.81                3.93             4.39                 0.92    
+ST307   9   1         -0.00    0.00                1.00             1.00                 -       
+ST39    7   4         1.28     0.81                3.27             3.59                 0.92    
+ST464   7   1         -0.00    0.00                1.00             1.00                 -       
+ST530   7   1         -0.00    0.00                1.00             1.00                 -       
+ST13    6   1         -0.00    0.00                1.00             1.00                 -       
+ST442   6   1         -0.00    0.00                1.00             1.00                 -       
+ST147   5   2         0.50     0.40                1.47             1.65                 0.72    
+ST17    5   2         0.67     0.60                1.92             1.96                 0.97    
+ST20    5   2         0.50     0.40                1.47             1.65                 0.72    
+ST25    5   1         -0.00    0.00                1.00             1.00                 -       
+ST45    5   3         1.05     0.80                2.78             2.87                 0.96    
+ST1552  4   1         -0.00    0.00                1.00             1.00                 -       
+ST313   4   1         -0.00    0.00                1.00             1.00                 -       
+ST242   3   1         -0.00    0.00                1.00             1.00                 -       
+ST4410  3   1         -0.00    0.00                1.00             1.00                 -       
+ST76    3   2         0.64     0.67                1.80             1.89                 0.92    
+ST815   3   2         0.64     0.67                1.80             1.89                 0.92    
+ST101   2   1         -0.00    0.00                1.00             1.00                 -       
+ST133   2   1         -0.00    0.00                1.00             1.00                 -       
+ST340   2   1         -0.00    0.00                1.00             1.00                 -       
+ST342   2   1         -0.00    0.00                1.00             1.00                 -       
+ST395   2   1         -0.00    0.00                1.00             1.00                 -       
+ST4     2   1         -0.00    0.00                1.00             1.00                 -       
+ST502   2   1         -0.00    0.00                1.00             1.00                 -       
+ST592   2   1         -0.00    0.00                1.00             1.00                 -       
+
+6e. Fig 2d: K-locus diversity within each ST, one isolate per cluster (isolates outside clusters kept)
+......................................................................................................
+
+ST      n   richness  Shannon  Simpson (unbiased)  Inverse Simpson  Effective n (exp H)  Evenness
+------  --  --------  -------  ------------------  ---------------  -------------------  --------
+ST15    11  5         1.55     0.85                4.48             4.70                 0.96    
+ST36    10  2         0.33     0.20                1.22             1.38                 0.47    
+ST307   8   1         -0.00    0.00                1.00             1.00                 -       
+ST39    7   4         1.28     0.81                3.27             3.59                 0.92    
+ST11    6   3         0.87     0.60                2.00             2.38                 0.79    
+ST147   5   2         0.50     0.40                1.47             1.65                 0.72    
+ST20    5   2         0.50     0.40                1.47             1.65                 0.72    
+ST530   5   1         -0.00    0.00                1.00             1.00                 -       
+ST13    4   1         -0.00    0.00                1.00             1.00                 -       
+ST17    4   2         0.69     0.67                2.00             2.00                 1.00    
+ST25    4   1         -0.00    0.00                1.00             1.00                 -       
+ST45    4   3         1.04     0.83                2.67             2.83                 0.95    
+ST464   4   1         -0.00    0.00                1.00             1.00                 -       
+ST1552  3   1         -0.00    0.00                1.00             1.00                 -       
+ST442   3   1         -0.00    0.00                1.00             1.00                 -       
+ST76    3   2         0.64     0.67                1.80             1.89                 0.92    
+ST101   2   1         -0.00    0.00                1.00             1.00                 -       
+ST133   2   1         -0.00    0.00                1.00             1.00                 -       
+ST242   2   1         -0.00    0.00                1.00             1.00                 -       
+ST340   2   1         -0.00    0.00                1.00             1.00                 -       
+ST342   2   1         -0.00    0.00                1.00             1.00                 -       
+ST395   2   1         -0.00    0.00                1.00             1.00                 -       
+ST4     2   1         -0.00    0.00                1.00             1.00                 -       
+ST4410  2   1         -0.00    0.00                1.00             1.00                 -       
+ST502   2   1         -0.00    0.00                1.00             1.00                 -       
+ST815   2   2         0.69     1.00                2.00             2.00                 1.00    
+

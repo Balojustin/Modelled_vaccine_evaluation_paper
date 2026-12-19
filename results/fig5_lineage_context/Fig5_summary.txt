@@ -1,0 +1,258 @@
+FIGURE 5 SUMMARY: NATIONAL LINEAGE CONTEXT OF THE NEONATAL ISOLATES
+===================================================================
+
+Generated 2026-12-18.
+
+1. DATA AND NULL POPULATION
+---------------------------
+
+- Neonatal isolates: 183 (Period 1: 98; Period 2: 85). Background genomes: 840.
+- Background composition: Colonisation 66; Human infection 493; Neonatal-ward environment 100;
+  Other 181.
+- Null pool for the random-subset tests: 'human_infection' (493 genomes).
+- The background is a convenience collection and is not a sample of all Nigerian K. pneumoniae.
+  Differences from it describe how the neonatal isolates differ from this collection, not
+  necessarily from the national population.
+
+2. ARE THE NEONATAL LINEAGES AND K LOCI IN THE BACKGROUND? (FIG 5A)
+-------------------------------------------------------------------
+
+Sequence types: 51 of 64 neonatal STs (88.0% of neonatal isolates) occur in the background; against
+the null pool alone, 44 STs (84.2% of isolates).
+
+K loci: 42 of 44 neonatal K loci (98.9% of neonatal isolates) occur in the background; against the
+null pool alone, 37 loci (95.1% of isolates).
+
+Neonatal STs not in the background (isolates): ST442 (6), ST4410 (3), ST76 (3), ST1035 (1), ST1119
+(1), ST17-2LV (1), ST170 (1), ST353 (1), ST4023 (1), ST4408 (1), ST4422-2LV (1), ST6306 (1), ST985
+(1).
+
+Neonatal K loci not in the background (isolates): KL107 (1), KL39 (1).
+
+Persistence: for Period 2 neonatal isolates, whether the ST was already present in background
+genomes from Period 1:
+
+Period 2 neonatal isolates (n)  ST in background Period 1  ST only in background Period 2  ST not in background
+------------------------------  -------------------------  ------------------------------  --------------------
+85                              67 (78.8%)                 13 (15.3%)                      5 (5.9%)            
+
+3. IS THE NEONATAL SET A RANDOM SUBSET OF THE BACKGROUND? (FIG 5B)
+------------------------------------------------------------------
+
+For each comparison, 100000 random sets of the same size as the neonatal set were drawn without
+replacement from the null pool (within the region for regional comparisons). 'Cluster-adjusted'
+uses one neonatal isolate per genomic cluster. Two-sided empirical p-values include a +1
+correction. Regional comparisons are run only where the pool has at least 2 times as many genomes
+as the neonatal set (regions with 20 or more neonatal isolates); regions with small background
+pools cannot be matched without resampling the same genomes repeatedly.
+
+Comparison                     Neonatal n  Pool n  Statistic                      Observed  Random mean  Random 95% interval  z     p (two-sided)
+-----------------------------  ----------  ------  -----------------------------  --------  -----------  -------------------  ----  -------------
+National (all isolates)        183         493     ST richness                    64.00     80.51        72.00 to 89.00       -3.7  < 0.001      
+National (all isolates)        183         493     ST Shannon                     3.70      3.91         3.75 to 4.07         -2.6  0.012        
+National (all isolates)        183         493     K-locus richness               44.00     54.95        49.00 to 61.00       -3.5  < 0.001      
+National (all isolates)        183         493     K-locus Shannon                3.34      3.53         3.39 to 3.67         -2.7  0.010        
+National (all isolates)        183         493     Top-8-per-region coverage (%)  60.11     55.18        49.18 to 60.66       +1.7  0.110        
+National (cluster-adjusted)    144         493     ST richness                    64.00     69.00        61.00 to 77.00       -1.2  0.283        
+National (cluster-adjusted)    144         493     ST Shannon                     3.82      3.82         3.63 to 4.00         +0.0  0.991        
+National (cluster-adjusted)    144         493     K-locus richness               44.00     49.49        43.00 to 56.00       -1.7  0.110        
+National (cluster-adjusted)    144         493     K-locus Shannon                3.42      3.48         3.31 to 3.63         -0.7  0.504        
+National (cluster-adjusted)    144         493     Top-8-per-region coverage (%)  61.81     55.18        48.61 to 61.81       +1.9  0.070        
+South West (all isolates)      83          449     ST richness                    29.00     46.80        40.00 to 54.00       -5.0  < 0.001      
+South West (all isolates)      83          449     ST Shannon                     2.84      3.55         3.31 to 3.76         -6.1  < 0.001      
+South West (all isolates)      83          449     K-locus richness               25.00     37.05        31.00 to 43.00       -4.2  < 0.001      
+South West (all isolates)      83          449     K-locus Shannon                2.64      3.29         3.07 to 3.49         -5.9  < 0.001      
+South West (all isolates)      83          449     Top-8-per-region coverage (%)  56.63     54.58        44.58 to 63.86       +0.4  0.769        
+South West (cluster-adjusted)  61          449     ST richness                    29.00     37.64        32.00 to 44.00       -2.7  0.009        
+South West (cluster-adjusted)  61          449     ST Shannon                     3.06      3.39         3.13 to 3.63         -2.5  0.017        
+South West (cluster-adjusted)  61          449     K-locus richness               25.00     31.24        26.00 to 37.00       -2.3  0.033        
+South West (cluster-adjusted)  61          449     K-locus Shannon                2.86      3.17         2.92 to 3.40         -2.5  0.017        
+South West (cluster-adjusted)  61          449     Top-8-per-region coverage (%)  60.66     54.55        42.62 to 65.57       +1.0  0.374        
+
+4. OVER- AND UNDER-REPRESENTED LINEAGES AND K LOCI (FIG 5C)
+-----------------------------------------------------------
+
+Fisher exact test of neonatal versus null pool for each ST and K locus with at least 4 neonatal
+isolates; Benjamini-Hochberg q within each comparison and item type. Only items with q < 0.05 are
+listed.
+
+Comparison                     Type           Item   Neonatal n  Pool n  Odds ratio (95% CI)  BH q   
+-----------------------------  -------------  -----  ----------  ------  -------------------  -------
+National (all isolates)        K locus        KL28   10          1       19.9 (3.6 to 110.9)  < 0.001
+National (all isolates)        K locus        KL53   7           2       8.4 (2.0 to 35.3)    0.011  
+National (all isolates)        K locus        KL105  13          8       4.5 (1.9 to 10.9)    0.006  
+National (all isolates)        Sequence type  ST442  6           0       36.1 (2.0 to 644.9)  0.003  
+National (all isolates)        Sequence type  ST36   17          3       14.7 (4.6 to 47.0)   < 0.001
+National (all isolates)        Sequence type  ST464  7           2       8.4 (2.0 to 35.3)    0.008  
+National (all isolates)        Sequence type  ST11   14          11      3.6 (1.6 to 7.9)     0.008  
+National (cluster-adjusted)    K locus        KL28   7           1       17.9 (3.1 to 104.4)  0.002  
+National (cluster-adjusted)    Sequence type  ST36   10          3       10.9 (3.2 to 37.2)   < 0.001
+South West (all isolates)      K locus        KL105  13          7       11.3 (4.5 to 28.6)   < 0.001
+South West (all isolates)      K locus        KL102  22          54      2.7 (1.5 to 4.6)     0.005  
+South West (all isolates)      Sequence type  ST36   16          3       31.2 (9.6 to 101.6)  < 0.001
+South West (all isolates)      Sequence type  ST11   13          10      8.0 (3.4 to 18.7)    < 0.001
+South West (all isolates)      Sequence type  ST13   5           4       6.9 (2.0 to 24.7)    0.010  
+South West (cluster-adjusted)  K locus        KL105  5           7       5.7 (1.8 to 17.9)    0.026  
+South West (cluster-adjusted)  K locus        KL102  14          54      2.2 (1.2 to 4.3)     0.039  
+South West (cluster-adjusted)  Sequence type  ST36   9           3       23.1 (6.6 to 81.3)   < 0.001
+South West (cluster-adjusted)  Sequence type  ST11   5           10      4.1 (1.4 to 11.9)    0.048  
+
+5. K-LOCUS DIVERSITY WITHIN LINEAGES (FIG 5D)
+---------------------------------------------
+
+Combined neonatal and background genomes; lineages with at least 11 genomes. Rarefied richness =
+expected number of K loci in 10 genomes drawn at random from the lineage.
+
+Lineage  Genomes  Neonatal  Background  K loci observed  Modal K locus  Rarefied richness
+-------  -------  --------  ----------  ---------------  -------------  -----------------
+ST15     89       13        76          6                KL112          4.40             
+ST307    78       9         69          1                KL102          1.00             
+ST147    48       5         43          8                KL64           4.42             
+ST11     38       14        24          6                KL105          3.06             
+ST45     31       5         26          9                KL20           5.16             
+ST39     26       7         19          5                KL62           3.68             
+ST86     24       0         24          1                KL2            1.00             
+ST101    22       2         20          3                KL17           2.39             
+ST530    22       7         15          1                KL62           1.00             
+ST17     21       5         16          7                KL122          5.22             
+ST36     21       17        4           3                KL102          2.21             
+ST340    19       2         17          1                KL15           1.00             
+ST13     16       6         10          3                KL3            2.84             
+ST20     15       5         10          3                KL28           2.64             
+ST25     15       5         10          1                KL2            1.00             
+ST5241   13       0         13          1                KL123          1.00             
+ST377    12       1         11          1                KL102          1.00             
+ST133    11       2         9           1                KL116          1.00             
+ST14     11       1         10          1                KL2            1.00             
+ST3113   11       0         11          2                KL146          1.91             
+
+6. RECOMBINATION AND CAPSULE SWITCHING (EXPLORATORY; FIG 5E-5J)
+---------------------------------------------------------------
+
+Across 20 lineages with a Gubbins r/m value (reference sequence removed), rarefied K-locus richness
+was associated with r/m: Spearman rho = 0.68 (p = 0.001); leave-one-lineage-out rho ranged from
+0.64 to 0.78. Quasi-Poisson regression of K loci observed on log(r/m) with a log(genomes) offset
+gave a slope of 0.42 (p = 0.009).
+
+With few lineages these estimates are exploratory. Lineages differ in age and sampling, and 9 of
+the 20 lineages carry a single K locus in the combined collection, so many richness values are
+tied.
+
+Capsule-locus recombination (Fig 5f): sub-clade recombination blocks of at least 1000 bp
+overlapping the capsule locus, per genome, were associated with rarefied K-locus richness, Spearman
+rho = 0.94 (p < 0.001). Blocks shared by most of the lineage were excluded as reference artefacts.
+This association largely confirms that Gubbins blocks mark capsule replacements; it is not
+independent evidence about why some lineages switch more.
+
+Genome-wide r/m and capsule-locus block rate were themselves correlated (rho = 0.71, p < 0.001).
+After adjusting for the block rate, the partial rank correlation of r/m with K richness was 0.02 (p
+= 0.935); after adjusting for r/m, the partial rank correlation of the block rate with K richness
+was 0.89 (p < 0.001).
+
+Sensitivity with the capsule locus masked (Fig 5h, 5i): across 20 lineages, r/m estimated with the
+capsule locus replaced by N was associated with rarefied K-locus richness, Spearman rho = 0.65 (p =
+0.002). Masked and unmasked r/m agreed with rho = 1.00, and the median ratio of masked to unmasked
+r/m was 0.98. If masking removes the association, the r/m signal reflects capsule imports; if it
+persists, genome-wide recombination predicts K diversity independently of the capsule locus.
+
+Across 20 lineages with trees, minimum K-locus changes per genome were associated with r/m,
+Spearman rho = 0.77 (p < 0.001). Minimum changes are close to the number of K loci observed minus
+one in most lineages, so this panel largely restates K richness.
+
+Fig 6 shows each recombination block relative to the capsule locus. A replacement of the locus by a
+divergent one typically appears as blocks at both edges of the locus, because the divergent
+sequence does not map to the reference; very short blocks (< 1000 bp) inside the locus were not
+counted as capsule events.
+
+Per-lineage values used in Fig 5e-5i:
+
+Lineage  Genomes  K richness (rarefied)  r/m    r/m cps masked  cps blocks counted
+-------  -------  ---------------------  -----  --------------  ------------------
+ST15     89       4.40                   1.23   1.13            17                
+ST307    78       1.00                   2.26   2.30            2                 
+ST147    48       4.42                   7.38   6.88            13                
+ST11     38       3.06                   13.14  12.45           6                 
+ST45     31       5.16                   14.67  14.02           11                
+ST39     26       3.68                   7.85   7.38            10                
+ST86     24       1.00                   0.49   0.49            0                 
+ST101    22       2.39                   5.04   4.74            2                 
+ST530    22       1.00                   2.15   2.16            0                 
+ST17     21       5.22                   2.14   2.12            12                
+ST36     21       2.21                   2.81   2.67            3                 
+ST340    19       1.00                   2.10   2.15            0                 
+ST13     16       2.84                   3.11   2.72            2                 
+ST20     15       2.64                   3.34   3.31            1                 
+ST25     15       1.00                   0.53   0.53            0                 
+ST5241   13       1.00                   1.43   1.50            0                 
+ST377    12       1.00                   0.14   0.14            0                 
+ST133    11       1.00                   0.85   0.83            0                 
+ST14     11       1.00                   0.51   0.51            0                 
+ST3113   11       1.91                   4.55   3.86            2                 
+
+Minimum number of K-locus changes per lineage (Fitch parsimony on the supplied trees; tree length
+in the units of the Gubbins tree, i.e. point mutations only):
+
+Lineage  Tips  Minimum changes  Changes per tip  Tree length  Changes per 1000 tree-length units
+-------  ----  ---------------  ---------------  -----------  ----------------------------------
+ST15     89    7                0.079            2.576e+04    0.27                              
+ST307    78    0                0.000            2241         0.00                              
+ST147    48    8                0.167            2627         3.04                              
+ST11     38    5                0.132            855.5        5.84                              
+ST45     31    8                0.258            1393         5.74                              
+ST39     26    4                0.154            1498         2.67                              
+ST86     24    0                0.000            573.7        0.00                              
+ST101    22    2                0.091            1587         1.26                              
+ST530    22    0                0.000            623          0.00                              
+ST17     21    6                0.286            1.213e+04    0.49                              
+ST36     21    2                0.095            4215         0.47                              
+ST340    19    0                0.000            695          0.00                              
+ST13     16    2                0.125            1511         1.32                              
+ST20     15    2                0.133            4451         0.45                              
+ST25     15    0                0.000            4.728e+04    0.00                              
+ST5241   13    0                0.000            34.11        0.00                              
+ST377    12    0                0.000            526.4        0.00                              
+ST133    11    0                0.000            1524         0.00                              
+ST14     11    0                0.000            1392         0.00                              
+ST3113   11    1                0.091            469.5        2.13                              
+
+Isolates whose K locus differs from the lineage's most common locus, by whether a Gubbins
+recombination block overlaps the capsule locus in that isolate:
+
+Lineage  Modal K locus  Class                                         Isolates
+-------  -------------  --------------------------------------------  --------
+ST101    KL17           Probable switch (cps recombination block)     5       
+ST11     KL105          No cps recombination block (import or other)  2       
+ST11     KL105          Probable switch (cps recombination block)     8       
+ST13     KL3            Probable switch (cps recombination block)     5       
+ST147    KL64           No cps recombination block (import or other)  9       
+ST147    KL64           Probable switch (cps recombination block)     18      
+ST15     KL112          Probable switch (cps recombination block)     67      
+ST17     KL122          Probable switch (cps recombination block)     15      
+ST20     KL28           No cps recombination block (import or other)  1       
+ST20     KL28           Probable switch (cps recombination block)     3       
+ST3113   KL146          Probable switch (cps recombination block)     1       
+ST36     KL102          Probable switch (cps recombination block)     3       
+ST39     KL62           No cps recombination block (import or other)  1       
+ST39     KL62           Probable switch (cps recombination block)     9       
+ST45     KL20           No cps recombination block (import or other)  1       
+ST45     KL20           Probable switch (cps recombination block)     16      
+
+Of 164 isolates with a non-modal K locus, 150 (91.5%) lie in a clade with a capsule-locus
+recombination block. Isolates are clonal copies of few events, so these are isolate counts, not
+numbers of independent switches.
+
+7. NOTES
+--------
+
+- Neonatal clusters (outbreaks) inflate the frequency of single clones and lower neonatal
+  diversity; the cluster-adjusted comparisons show how much of any difference from the background
+  is explained by clonal clusters. The background has its own clusters, which cannot be removed
+  here without genome distances.
+- The null draws assume the neonatal isolates could have come from anywhere in the pool. If
+  neonatal and background genomes come from different hospitals and periods, a significant
+  difference may reflect where and when they were sampled and not a neonatal-specific selection of
+  lineages.
+- Regions with small background pools (for example North Central and South South) cannot be tested
+  by matched resampling; the national comparison mixes regions and is dominated by the South West
+  background.
+
