@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "Modelled_20_Klocus_kleb_vaccine_evaluation_paper"
+authors:
+  - family-names: "Balogun"
+    given-names: "Folami"
+    orcid: "https://orcid.org/0009-0007-0045-874X"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: Apache-2.0
+repository-code: "https://github.com/Balojustin/Modelled_vaccine_evaluation_paper"
