@@ -141,9 +141,9 @@ Random procedures (bootstrap, null draws, repeated cross-validation) use a fixed
 
 ---
 
-## Licence
+## License
 
-Code: [MIT / Apache-2.0 — CHOOSE]. Data and supplementary tables: [CC BY 4.0 — CHOOSE, CHECK WITH DATA OWNERS].
+This repository is licensed under the [Apache License 2.0](LICENSE). You are free to use, modify and distribute the code and materials here, provided you retain the copyright notice and license text and state any changes you make. See the [LICENSE](LICENSE) file for the full terms.
 
 ## Citation
 
