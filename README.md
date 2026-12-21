@@ -30,6 +30,7 @@ We analysed 183 neonatal *K. pneumoniae* blood/CSF genomes from 15 Nigerian site
 | Nigeria-optimised 20-locus set, apparent | 79.2% |
 | Nigeria-optimised set, site- and region-blocked CV | 46.4% (advantage over top-8 set −13.7 points; CI −29.1 to +19.4) |
 | Neonatal STs / K loci found in the background | 51/64 STs (88.0% of genomes); 42/44 K loci (98.9%) |
+| STs / K loci found in the background but not in neonatal | 169/220 STs (41.8% of genomes); 59/101 K loci (24.8% of genomes) |
 | Rarefied K richness vs r/m, 20 lineages | Spearman ρ = 0.68 |
 | Rarefied K richness vs capsule-block rate | ρ = 0.94 |
 | Non-modal-K isolates in clades with a capsule-overlapping block | 150/164 (91.5%) |
