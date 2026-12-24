@@ -148,7 +148,3 @@ This repository is licensed under the [Apache License 2.0](LICENSE). You are fre
 ## Citation
 
 See `CITATION.cff`. If you use this code, please cite the paper and the Zenodo archive.
-
-## Funding
-
-NIHR Global Health Research Unit on Genomic Surveillance of Antimicrobial Resistance (NIHR133307); Gates Foundation (INV-067684, INV-096113, INV-036234); DELGEME Plus (Science for Africa Foundation, Del-22-013). The funders had no role in the content of this work.
