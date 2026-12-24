@@ -5,7 +5,7 @@ Code, input data descriptions and instructions to reproduce the analyses in:
 > Balogun FJ, Nwoko E-SQA, Asika JE, Akande ET, Adeniyi A, Ikhimiukor O, Oaikhena AO, Okwor TJ, Alabi OS, Okeke IN.
 > *Predicted coverage of a proposed 20-K-locus capsule vaccine formulation among neonatal Klebsiella pneumoniae isolates in Nigeria, 2016–2026.* [JOURNAL / preprint DOI]
 
-- Archived release (Zenodo): [ZENODO_DOI]
+- Archived release (Zenodo): https://doi.org/10.5281/zenodo.25615090
 - Corresponding author: Okeke IN, iruka.n.okeke@gmail.com
 
 ---
