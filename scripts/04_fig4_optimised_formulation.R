@@ -44,6 +44,12 @@ N_BOOT       <- 1000    # site-level bootstrap resamples
 N_FOLDS      <- 10      # naive isolate-level CV
 N_REPS       <- 20
 
+# Font sizes (pt) for axes: change these to resize all panels
+AXIS_TITLE_SIZE <- 16   # x- and y-axis titles
+AXIS_TEXT_SIZE  <- 14   # x- and y-axis tick labels
+CAT_LABEL_SIZE  <- 12.5 # long category labels (K loci, estimate names, set names)
+LEGEND_SIZE     <- 14   # legend text and title
+
 # Sensitivity analysis: the top-8-per-region set (Stanton et al.) was partly built from
 # Nigerian BARNARDS genomes from these two sites. The whole comparison is repeated
 # without them, so the comparator is not scored on its own training isolates. The
@@ -68,12 +74,13 @@ SERIES_COLS <- c("Apparent (training data)" = "#0072B2",
                  "Naive 10-fold CV"         = "#56B4E9",
                  "Top 8 per region"         = "#CC79A7")
 
-# Axis text and labels: black and slightly larger
-theme_update(axis.text    = element_text(colour = "black", size = 10.5),
-             axis.title   = element_text(colour = "black", size = 12.5),
+# Axis text and labels: black and larger
+theme_update(axis.text    = element_text(colour = "black", size = AXIS_TEXT_SIZE),
+             axis.title   = element_text(colour = "black", size = AXIS_TITLE_SIZE),
              strip.text   = element_text(colour = "black", size = 10),
-             legend.text  = element_text(colour = "black", size = 10),
-             legend.title = element_text(colour = "black", size = 10.5))
+             legend.text  = element_text(colour = "black", size = LEGEND_SIZE),
+             legend.title = element_text(colour = "black", size = LEGEND_SIZE),
+             legend.key.width = grid::unit(1.8, "lines"))
 
 save_fig <- function(p, name, w, h) {
   ggsave(file.path(OUTDIR, paste0(name, ".png")), p, width = w, height = h, dpi = 300)
@@ -356,7 +363,7 @@ make_row <- function(res, res_s, id, label) {
                         breaks = c("Apparent (training data)", "Site-blocked CV", "Region-blocked CV")) +
     scale_fill_manual(values = SERIES_COLS, guide = "none") +
     scale_y_continuous(limits = c(0, 100)) +
-    labs(x = "Number of loci in the set (ranked by frequency)", y = "Coverage (%)",
+    labs(x = "Number of loci in the set\n(ranked by frequency)", y = "Coverage (%)",
          title = sprintf("%s. %s: coverage by set size", id, label),
          subtitle = "Lines: Nigerian-ranked sets; ribbons: site-bootstrap 95% CI;\npink diamond: top 8 per region set") +
     theme(legend.position = "bottom") + guides(colour = guide_legend(nrow = 3))
@@ -376,9 +383,11 @@ make_row <- function(res, res_s, id, label) {
     labs(x = NULL, y = NULL, title = "Overlap of the sets",
          subtitle = sprintf("Rows: loci in either set, by Nigerian frequency (%% of group);\nshared: %d of %d",
                             res$overlap_sum$shared, N_SET)) +
-    theme(axis.text.x = element_text(angle = 30, hjust = 0, size = 9.5),
-          axis.text.y = element_text(size = 9),
-          panel.grid.major = element_line(colour = "grey92"))
+    # .top is needed because the x axis is drawn at the top
+    theme(axis.text.x.top = element_text(angle = 30, hjust = 0, size = CAT_LABEL_SIZE),
+          axis.text.y = element_text(size = CAT_LABEL_SIZE),
+          panel.grid.major = element_line(colour = "grey92"),
+          plot.margin = margin(5.5, 45, 5.5, 5.5))
   
   # (iii) coverage at N_SET loci, all isolates and the sensitivity analysis
   ds_all  <- "All isolates"
@@ -414,21 +423,21 @@ make_row <- function(res, res_s, id, label) {
          subtitle = "Points with site-bootstrap 95% CI. Lower panel: NK and NN removed, where\nStanton et al. used Nigerian genomes",
          caption = cap_txt) +
     theme(panel.grid.major.y = element_line(colour = "grey92"),
-          axis.text.y = element_text(size = 9.5),
+          axis.text.y = element_text(size = CAT_LABEL_SIZE),
           strip.text = element_text(size = 9.5),
           plot.caption = element_text(hjust = 0, size = 9, colour = "black"))
   
   p_curve | p_overlap | p_est
 }
 
-row_a <- make_row(res_raw, res_raw_s, "4a", "Raw isolates") + plot_layout(widths = c(1.05, 1, 1.3))
-row_b <- make_row(res_adj, res_adj_s, "4b", "Cluster-adjusted") + plot_layout(widths = c(1.05, 1, 1.3))
+row_a <- make_row(res_raw, res_raw_s, "4a", "Raw isolates") + plot_layout(widths = c(1.05, 0.85, 1.2))
+row_b <- make_row(res_adj, res_adj_s, "4b", "Cluster-adjusted") + plot_layout(widths = c(1.05, 0.85, 1.2))
 n_rows <- max(nrow(res_raw$overlap), nrow(res_adj$overlap))
-h_row  <- max(6.5, 0.2 * n_rows + 2.5)
+h_row  <- max(8, 0.26 * n_rows + 2.5)   # taller, so larger K-locus labels do not collide
 
 # Manuscript Fig 4 = raw isolates (row a); Suppl Fig 3 = cluster-adjusted (row b)
-save_fig(row_a, "Fig4_optimised_formulation_raw", 19, h_row)
-save_fig(row_b, "SuppFig3_optimised_formulation_cluster_adjusted", 19, h_row)
+save_fig(row_a, "Fig4_optimised_formulation_raw", 21, h_row)
+save_fig(row_b, "SuppFig3_optimised_formulation_cluster_adjusted", 21, h_row)
 
 # ------------------------- 5. SUMMARY DOCUMENT (plain text) -----------------
 analysis_block <- function(res, title, wdesc) {

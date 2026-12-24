@@ -399,7 +399,9 @@ write_csv(res %>% select(-dist, -window), file.path(OUTDIR, "scenario_results.cs
 
 raw <- res %>% slice(1)     # raw coverage is the same under every rule
 
-heat_theme <- theme(panel.grid = element_blank(), axis.title = element_blank())
+heat_theme <- theme(panel.grid  = element_blank(),
+                    axis.title  = element_blank(),
+                    axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
 
 pH1 <- ggplot(res, aes(window_label, fct_rev(rule), fill = pct_in_cluster)) +
   geom_tile(colour = "white") +
@@ -429,7 +431,7 @@ pH3 <- ggplot(res, aes(window_label, cov_adj, colour = rule)) +
   theme(legend.position = "bottom") + guides(colour = guide_legend(nrow = 2))
 
 # Manuscript Fig 2a and 2b = panels A and B (clusters per rule x window; cluster-adjusted coverage)
-save_fig(pH1 | pH2, "Fig2ab_window_sensitivity", 11, 4.8)
+save_fig(pH1 | pH2, "Fig2ab_window_sensitivity", 11, 5.3)
 # Panel C (coverage with site-bootstrap CI) is not in the manuscript figure; kept as an extra
 save_fig(pH3, "Extra_window_sensitivity_coverage_CI", 8, 5.5)
 
@@ -484,12 +486,14 @@ locus_effect <- meta %>%
 
 pL <- ggplot(locus_effect, aes(fct_reorder(KL, removed), removed, fill = in_vaccine_set)) +
   geom_col() +
-  geom_text(aes(label = sprintf("%d \u2192 %.1f", isolates_raw, isolates_adjusted)),
+  geom_text(aes(label = sprintf("%.0f \u2192 %.0f", isolates_raw, isolates_adjusted)),
             hjust = -0.1, size = 3.6, colour = "black") +
   coord_flip(clip = "off") +
   scale_fill_manual(values = c(`TRUE` = "#2B83BA", `FALSE` = "grey65"),
                     labels = c(`TRUE` = "In vaccine set", `FALSE` = "Not in set")) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.25))) +
+  scale_y_continuous(breaks = function(lim) seq(0, floor(lim[2]), by = 2),
+                     labels = function(v) sprintf("%.0f", v),
+                     expand = expansion(mult = c(0, 0.25))) +
   labs(x = NULL, y = "Isolates removed by cluster adjustment", fill = NULL,
        title = "Loci most affected by clustering",
        subtitle = sprintf("PW \u2264 %d, same site, %d weeks; labels show raw \u2192 adjusted counts",

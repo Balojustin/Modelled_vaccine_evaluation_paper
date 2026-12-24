@@ -85,12 +85,12 @@ GROUPS <- c("All isolates", "ESBL-carrying", "Carbapenemase-producing", "Isolate
 GROUP_COLS <- c("All isolates" = "#0072B2", "ESBL-carrying" = "#E69F00",
                 "Carbapenemase-producing" = "#D55E00", "Isolates in clusters" = "#009E73")
 
-# Axis text and labels: black and slightly larger
-theme_update(axis.text    = element_text(colour = "black", size = 10.5),
-             axis.title   = element_text(colour = "black", size = 12.5),
-             strip.text   = element_text(colour = "black", size = 10),
-             legend.text  = element_text(colour = "black", size = 10),
-             legend.title = element_text(colour = "black", size = 10.5))
+# Axis text, axis titles, strips and legends: black and large
+theme_update(axis.text    = element_text(colour = "black", size = 15),
+             axis.title   = element_text(colour = "black", size = 18),
+             strip.text   = element_text(colour = "black", size = 14),
+             legend.text  = element_text(colour = "black", size = 15),
+             legend.title = element_text(colour = "black", size = 16))
 
 save_fig <- function(p, name, w, h) {
   ggsave(file.path(OUTDIR, paste0(name, ".png")), p, width = w, height = h, dpi = 300)
@@ -356,16 +356,63 @@ dat_a <- tidyr::expand_grid(KL = VACCINE_KL, group = factor(GROUPS, GROUPS)) %>%
 
 dodge <- position_dodge(width = 0.7)
 
-p2a <- ggplot(dat_a, aes(100 * p, KL, colour = group_r)) +
+# --- Per-locus dot-and-whisker plot (previous panel a; now supplementary) -----
+p2a_locus <- ggplot(dat_a, aes(100 * p, KL, colour = group_r)) +
   geom_linerange(aes(xmin = 100 * lo, xmax = 100 * hi), orientation = "y",
                  position = dodge, linewidth = 0.55) +
   geom_point(position = dodge, size = 2.1) +
   scale_colour_manual(values = GROUP_COLS, breaks = GROUPS, labels = group_labels[GROUPS], name = NULL) +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0.01, 0.05))) +
   labs(x = "Isolates in group carrying the locus (%)", y = NULL,
-       title = "a. Vaccine K loci: share of isolates carrying each locus",
+       title = "Vaccine K loci: share of isolates carrying each locus",
        subtitle = "Top-8-per-region set; dots = proportion, whiskers = Wilson 95% CI") +
   theme(legend.position = "bottom",
+        panel.grid.major.y = element_line(colour = "grey92")) +
+  guides(colour = guide_legend(ncol = 1))
+
+# --- Panel a: CUMULATIVE coverage as the 20 vaccine loci are added ------------
+# Loci enter in the same order for every group (most to least frequent in all
+# isolates, loci_a_order). Each line is the cumulative % of the group's isolates
+# carrying any of the loci added so far, so the last point equals the total
+# coverage quoted in the legend. Isolates are unweighted (w = 1) in every group.
+cum_a <- tidyr::expand_grid(KL = loci_a_order, group = factor(GROUPS, GROUPS)) %>%
+  left_join(loc_counts %>% select(KL, group, k), by = c("KL", "group")) %>%
+  mutate(k = replace_na(k, 0), n = grp_n[as.character(group)]) %>%
+  arrange(group, match(KL, loci_a_order)) %>%
+  group_by(group) %>%
+  mutate(step = row_number(), cum_k = cumsum(k), cum_p = 100 * cum_k / n) %>%
+  ungroup() %>%
+  mutate(KL = factor(KL, levels = loci_a_order))
+
+# Site-bootstrap 95% band for the all-isolates curve (same replicates M_SITE as
+# the headline coverage interval); other groups are not shaded to avoid clutter.
+d_all    <- grp_full[["All isolates"]]
+site_idx <- match(d_all$site, site_levels)
+den_site <- tabulate(site_idx, nbins = length(site_levels))
+num_mat  <- sapply(seq_along(loci_a_order), function(j) {
+  tabulate(site_idx[d_all$KL %in% loci_a_order[seq_len(j)]], nbins = length(site_levels))
+})
+de_b  <- drop(crossprod(M_SITE, den_site))
+ok_b  <- de_b > 0
+est_b <- (crossprod(M_SITE, num_mat) / de_b)[ok_b, , drop = FALSE]
+cum_band <- tibble(KL = factor(loci_a_order, levels = loci_a_order),
+                   lo = 100 * apply(est_b, 2, quantile, 0.025),
+                   hi = 100 * apply(est_b, 2, quantile, 0.975))
+
+p2a <- ggplot(cum_a, aes(KL, cum_p, colour = group, group = group)) +
+  geom_ribbon(data = cum_band, aes(KL, ymin = lo, ymax = hi, group = 1),
+              inherit.aes = FALSE, fill = GROUP_COLS[["All isolates"]], alpha = 0.12) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2.4) +
+  scale_colour_manual(values = GROUP_COLS, breaks = GROUPS, labels = group_labels[GROUPS], name = NULL) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "K loci added one at a time (ordered by frequency in all isolates)",
+       y = "Cumulative isolates covered (%)",
+       title = "a. Cumulative vaccine-set coverage",
+       subtitle = "Final point of each line = total coverage in the legend; band = site-bootstrap 95% CI (all isolates)") +
+  theme(legend.position = "bottom",
+        axis.text.x = element_text(angle = 60, hjust = 1),
+        panel.grid.major.x = element_line(colour = "grey92"),
         panel.grid.major.y = element_line(colour = "grey92")) +
   guides(colour = guide_legend(ncol = 1))
 
@@ -459,10 +506,10 @@ p2d <- ggplot(dat_d, aes(ST, KL, size = n, colour = panel)) +
         panel.grid.major = element_line(colour = "grey92"),
         strip.background = element_rect(fill = "grey95"))
 
-h_c <- max(5, 0.19 * n_distinct(dat_c$ST) + 2.5)
-h_d <- max(5, 0.19 * n_distinct(dat_d$KL) + 3.5)
-w_c <- max(7, 0.28 * n_distinct(dat_c$KL) + 3.5)
-w_d <- max(7, 0.28 * n_distinct(dat_d$ST) + 3.5)
+h_c <- max(6, 0.27 * n_distinct(dat_c$ST) + 3)
+h_d <- max(6, 0.27 * n_distinct(dat_d$KL) + 4)
+w_c <- max(8, 0.36 * n_distinct(dat_c$KL) + 4)
+w_d <- max(8, 0.36 * n_distinct(dat_d$ST) + 4)
 
 # ------------------------- 6b. FIG 2e: MAP OF NIGERIA -----------------------
 # Pie chart of vaccine-set coverage per geopolitical region (isolates in MAP_GROUP),
@@ -549,7 +596,7 @@ if (requireNamespace("sf", quietly = TRUE) && requireNamespace("rnaturalearth", 
                       ymin = lat - PIE_RADIUS, ymax = lat + PIE_RADIUS)
   }
   pie_layers <- pmap(list(pie_df$lon, pie_df$lat, pie_df$k, pie_df$n), make_pie_layer)
-
+  
   # Labels sit outside the map (west or east of it) and are joined to their pie by a thin line.
   # Label heights are spread so that labels on the same side never overlap.
   LABEL_X_WEST <- 1.4; LABEL_X_EAST <- 15.4; LABEL_GAP <- 2.3
@@ -570,14 +617,14 @@ if (requireNamespace("sf", quietly = TRUE) && requireNamespace("rnaturalearth", 
            lx = if_else(side == "west", LABEL_X_WEST, LABEL_X_EAST),
            line_from_x = if_else(side == "west", lon - PIE_RADIUS, lon + PIE_RADIUS),
            line_to_x   = if_else(side == "west", LABEL_X_WEST + 0.25, LABEL_X_EAST - 0.25))
-
+  
   p2e <- p_base + pie_layers +
     geom_segment(data = pie_labels, aes(x = line_from_x, y = lat, xend = line_to_x, yend = ly),
                  colour = "grey35", linewidth = 0.3, inherit.aes = FALSE) +
     geom_text(data = filter(pie_labels, side == "west"), aes(lx, ly, label = label),
-              hjust = 1, size = 3.6, lineheight = 0.95, colour = "black", inherit.aes = FALSE) +
+              hjust = 1, size = 5, lineheight = 0.95, colour = "black", inherit.aes = FALSE) +
     geom_text(data = filter(pie_labels, side == "east"), aes(lx, ly, label = label),
-              hjust = 0, size = 3.6, lineheight = 0.95, colour = "black", inherit.aes = FALSE) +
+              hjust = 0, size = 5, lineheight = 0.95, colour = "black", inherit.aes = FALSE) +
     coord_sf(xlim = c(-5.2, 22.2), ylim = c(3.9, 14.2), expand = FALSE) +
     labs(title = sprintf("e. Vaccine-set coverage by region (%s)", tolower(MAP_GROUP)),
          subtitle = "Blue = covered by the 20-locus set; grey = not covered; labels show cluster-bootstrap 95% CI",
@@ -585,26 +632,28 @@ if (requireNamespace("sf", quietly = TRUE) && requireNamespace("rnaturalearth", 
     theme_void() +
     theme(plot.title = element_text(face = "bold", size = 11),
           legend.position = "right",
-          legend.justification = "center")
+          legend.justification = "center",
+          legend.text = element_text(colour = "black", size = 14))
 } else {
   stop("Packages sf and rnaturalearth are required for Fig 3d (map). ",
        "Install with install.packages(c(\"sf\", \"rnaturalearth\", \"rnaturalearthdata\")).")
 }
 
 # ------------------------- 7. SAVE FIGURES ----------------------------------
-save_fig(p2a, "Fig3a_vaccine_loci_by_group", 9, 9.5)
-save_fig(p2b, "Fig3b_uncovered_loci_by_group", 9, 6)
+save_fig(p2a, "Fig3a_cumulative_coverage", 10, 9)
+save_fig(p2a_locus, "SuppFig_vaccine_loci_by_group", 10, 10.5)
+save_fig(p2b, "Fig3b_uncovered_loci_by_group", 10, 8)
 save_fig(p2c, "SuppFig2_ST_per_Klocus", w_c, h_c)
 save_fig(p2d, "Fig3c_Klocus_per_ST", w_d, h_d)
-row_h <- c(10, max(h_c, h_d))
+row_h <- c(10.5, max(h_c, h_d))
 if (!is.null(p2e)) {
-  save_fig(p2e, "Fig3d_map_coverage_by_region", 13, 6.5)
+  save_fig(p2e, "Fig3d_map_coverage_by_region", 15, 7.5)
   fig2 <- (p2a | p2b) / (p2c | p2d) / (p2e | plot_spacer()) +
-    plot_layout(heights = c(row_h, 7))
-  save_fig(fig2, "Extra_Fig3_composite", 22, sum(row_h) + 8)
+    plot_layout(heights = c(row_h, 7.5))
+  save_fig(fig2, "Extra_Fig3_composite", 24, sum(row_h) + 8.5)
 } else {
   fig2 <- (p2a | p2b) / (p2c | p2d) + plot_layout(heights = row_h)
-  save_fig(fig2, "Extra_Fig3_composite", 22, sum(row_h))
+  save_fig(fig2, "Extra_Fig3_composite", 24, sum(row_h))
 }
 
 # ------------------------- 8. REGIONAL SIGNIFICANCE TESTS -------------------
